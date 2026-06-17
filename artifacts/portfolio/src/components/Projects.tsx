@@ -64,7 +64,7 @@ export function Projects() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#ec4899" }}>02. selected work</p>
+          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#ec4899" }}>03. selected work</p>
           <h2 className="text-4xl md:text-5xl font-extrabold">
             Things I've
             <span className="text-transparent bg-clip-text ml-3" style={{ backgroundImage: "linear-gradient(135deg, #ec4899, #f97316, #fbbf24)" }}>

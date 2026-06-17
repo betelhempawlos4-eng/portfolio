@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,6 +16,7 @@ export function Navbar() {
   const links = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
+    { name: "Education", href: "#education" },
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
     { name: "Contact", href: "#contact" },
@@ -26,9 +28,7 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "py-3 border-b"
-          : "bg-transparent py-6"
+        scrolled ? "py-3 border-b" : "bg-transparent py-6"
       }`}
       style={scrolled ? {
         background: "rgba(10,5,25,0.85)",
@@ -67,10 +67,42 @@ export function Navbar() {
               boxShadow: "0 0 20px rgba(168,85,247,0.3)"
             }}
           >
-            Hire Me
+            Connect
           </a>
         </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden flex flex-col gap-1.5 p-2"
+          onClick={() => setMenuOpen(!menuOpen)}
+          data-testid="button-menu-toggle"
+        >
+          <span className={`w-6 h-0.5 bg-foreground transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`w-6 h-0.5 bg-foreground transition-all ${menuOpen ? "opacity-0" : ""}`} />
+          <span className={`w-6 h-0.5 bg-foreground transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="md:hidden px-6 py-4 flex flex-col gap-4 border-t"
+          style={{ background: "rgba(10,5,25,0.95)", borderColor: "rgba(168,85,247,0.2)" }}
+        >
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="text-sm font-semibold text-muted-foreground hover:text-white transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
+        </motion.div>
+      )}
     </motion.nav>
   );
 }

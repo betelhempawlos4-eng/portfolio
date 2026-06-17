@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { Section } from "./Section";
 
 export function Hero() {
@@ -24,10 +24,10 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border text-sm font-mono font-medium"
-            style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.15))", borderColor: "rgba(168,85,247,0.4)", color: "#c084fc" }}
+            style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(56,189,248,0.15))", borderColor: "rgba(168,85,247,0.4)", color: "#c084fc" }}
           >
-            <Sparkles size={14} />
-            <span>Available for new opportunities</span>
+            <BookOpen size={14} />
+            <span>Aspiring Computer Science Graduate</span>
           </motion.div>
 
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
@@ -37,16 +37,17 @@ export function Hero() {
             </span>
           </h1>
           <p className="text-2xl md:text-3xl font-bold mb-6 text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #38bdf8, #818cf8)" }}>
-            Full-Stack Developer
+            Developer · Researcher · Creator
           </p>
           <p className="text-lg text-muted-foreground mb-10 max-w-lg leading-relaxed">
-            I craft scalable, polished digital products using React, TypeScript, and Node.js — the kind that people love to use and companies rely on.
+            I build thoughtful digital products, explore the intersection of software and human experience, and bring ideas to life through clean, purposeful code.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
               href="#projects"
               className="inline-flex items-center justify-center h-12 px-8 rounded-full font-bold text-white transition-all hover:scale-105 hover:shadow-2xl"
               style={{ background: "linear-gradient(135deg, #a855f7, #ec4899)", boxShadow: "0 0 30px rgba(168,85,247,0.4)" }}
+              data-testid="link-view-work"
             >
               View My Work
             </a>
@@ -54,6 +55,7 @@ export function Hero() {
               href="#contact"
               className="inline-flex items-center justify-center h-12 px-8 rounded-full font-bold transition-all border hover:scale-105 group"
               style={{ borderColor: "rgba(168,85,247,0.5)", color: "#c084fc" }}
+              data-testid="link-get-in-touch"
             >
               Get in touch
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -61,14 +63,15 @@ export function Hero() {
           </div>
 
           {/* Stats row */}
-          <div className="flex gap-8 mt-12">
+          <div className="flex gap-8 mt-12 flex-wrap">
             {[
-              { value: "5+", label: "Years Experience" },
-              { value: "40+", label: "Projects Shipped" },
-              { value: "15+", label: "Happy Clients" },
+              { value: "5+", label: "Years Coding" },
+              { value: "40+", label: "Projects Built" },
+              { value: "3", label: "Research Papers" },
+              { value: "Dean's List", label: "Academic Honours" },
             ].map((stat) => (
               <div key={stat.label}>
-                <p className="text-2xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}>
+                <p className="text-xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}>
                   {stat.value}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
@@ -83,31 +86,31 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="relative hidden lg:flex items-center justify-center"
         >
-          {/* Glowing avatar ring */}
           <div className="relative w-80 h-80">
-            <div className="absolute inset-0 rounded-full animate-spin" style={{ animationDuration: "8s", background: "conic-gradient(from 0deg, #a855f7, #ec4899, #f97316, #38bdf8, #a855f7)", padding: "3px" }}>
+            <div
+              className="absolute inset-0 rounded-full animate-spin"
+              style={{ animationDuration: "8s", background: "conic-gradient(from 0deg, #a855f7, #ec4899, #f97316, #38bdf8, #a855f7)", padding: "3px" }}
+            >
               <div className="w-full h-full rounded-full bg-background" />
             </div>
             <div className="absolute inset-[6px] rounded-full overflow-hidden" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }}>
-              {/* Avatar placeholder with initials */}
               <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1e0a3c, #2d0a2e)" }}>
                 <span className="text-8xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>AR</span>
               </div>
             </div>
 
-            {/* Floating tech badges */}
             {[
-              { label: "React", color: "#61DAFB", top: "-10%", right: "-15%", delay: 0 },
-              { label: "TypeScript", color: "#3178C6", bottom: "5%", right: "-20%", delay: 0.5 },
-              { label: "Node.js", color: "#339933", bottom: "-5%", left: "-5%", delay: 1 },
-              { label: "Next.js", color: "#818cf8", top: "10%", left: "-20%", delay: 1.5 },
-            ].map((badge) => (
+              { label: "React", color: "#61DAFB", top: "-10%", right: "-15%" },
+              { label: "TypeScript", color: "#3178C6", bottom: "5%", right: "-20%" },
+              { label: "Research", color: "#f97316", bottom: "-5%", left: "-5%" },
+              { label: "Next.js", color: "#818cf8", top: "10%", left: "-20%" },
+            ].map((badge, i) => (
               <motion.div
                 key={badge.label}
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: badge.delay + 0.8, duration: 0.4, type: "spring" }}
-                className="absolute px-3 py-1.5 rounded-full text-xs font-bold text-white"
+                transition={{ delay: i * 0.3 + 0.8, duration: 0.4, type: "spring" }}
+                className="absolute px-3 py-1.5 rounded-full text-xs font-bold"
                 style={{
                   top: badge.top,
                   bottom: badge.bottom,
@@ -124,7 +127,6 @@ export function Hero() {
             ))}
           </div>
 
-          {/* Glow behind */}
           <div className="absolute inset-0 -z-10 blur-3xl opacity-40 rounded-full" style={{ background: "radial-gradient(circle, rgba(168,85,247,0.5), rgba(236,72,153,0.3), transparent)" }} />
         </motion.div>
       </div>

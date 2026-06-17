@@ -45,7 +45,7 @@ export function Experience() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#38bdf8" }}>03. where i've worked</p>
+          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#38bdf8" }}>04. where i've worked</p>
           <h2 className="text-4xl md:text-5xl font-extrabold">
             My
             <span className="text-transparent bg-clip-text mx-3" style={{ backgroundImage: "linear-gradient(135deg, #38bdf8, #818cf8, #a855f7)" }}>
