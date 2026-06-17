@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import { About } from "@/components/About";
 import { Education } from "@/components/Education";
 import { Projects } from "@/components/Projects";
@@ -19,6 +20,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <PhotoGallery />
         <About />
         <Education />
         <Projects />
