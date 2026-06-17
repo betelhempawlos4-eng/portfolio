@@ -1,6 +1,29 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Section } from "./Section";
+
+function HeroPhoto() {
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1e0a3c, #2d0a2e)" }}>
+      {!failed && (
+        <img
+          src="/photos/hero.jpg"
+          alt="Betelhem Pawlos Kefyalew"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover"
+          style={{ display: loaded ? "block" : "none" }}
+        />
+      )}
+      {(!loaded || failed) && (
+        <span className="text-6xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>BPK</span>
+      )}
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -94,9 +117,7 @@ export function Hero() {
               <div className="w-full h-full rounded-full bg-background" />
             </div>
             <div className="absolute inset-[6px] rounded-full overflow-hidden" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }}>
-              <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1e0a3c, #2d0a2e)" }}>
-                <span className="text-6xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>BPK</span>
-              </div>
+              <HeroPhoto />
             </div>
 
             {[
