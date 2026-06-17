@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "0I9yLL-vQOct7IM865NnN"
+uri = "file://artifacts/portfolio/src/assets/projects/cloudsync.png"
+type = "image"
+title = "Dashboard analytics dark mode"
+
+[[generated]]
+id = "mXKvQOfVB8hE1b2vDYwNG"
+uri = "file://artifacts/portfolio/src/assets/projects/chatui.png"
+type = "image"
+title = "Modern AI chat interface"
+
+[[generated]]
+id = "FkVYEAAF_o4JtvQM4y_Zs"
+uri = "file://artifacts/portfolio/src/assets/projects/devmetrics.png"
+type = "image"
+title = "Developer metrics code tracker"
+
+[[generated]]
+id = "umml59dcK-z2s_rpsv0Wx"
+uri = "file://artifacts/portfolio/src/assets/projects/ecotrack.png"
+type = "image"
+title = "Eco sustainability app"
