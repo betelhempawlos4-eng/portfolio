@@ -1,82 +1,131 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Terminal } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Section } from "./Section";
 
 export function Hero() {
   return (
-    <Section id="home" className="relative pt-32 overflow-hidden">
-      {/* Decorative noise/gradient behind hero */}
-      <div className="absolute inset-0 z-[-1] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
-      
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <Section id="home" className="relative pt-32 pb-20 overflow-hidden min-h-screen flex items-center">
+      {/* Floating gradient orbs */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-purple-600/30 blur-[120px] animate-pulse" />
+        <div className="absolute top-[20%] right-[-8%] w-[400px] h-[400px] rounded-full bg-pink-500/25 blur-[100px] animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute bottom-[10%] left-[30%] w-[350px] h-[350px] rounded-full bg-cyan-500/20 blur-[100px] animate-pulse" style={{ animationDelay: "2s" }} />
+        <div className="absolute top-[50%] left-[10%] w-[250px] h-[250px] rounded-full bg-orange-500/15 blur-[80px] animate-pulse" style={{ animationDelay: "0.5s" }} />
+      </div>
+
+      <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center w-full">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-secondary border border-white/5 text-sm font-mono text-muted-foreground mb-6">
-            <Terminal size={14} className="text-primary" />
-            <span>sys.init()</span>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border text-sm font-mono font-medium"
+            style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.15))", borderColor: "rgba(168,85,247,0.4)", color: "#c084fc" }}
+          >
+            <Sparkles size={14} />
+            <span>Available for new opportunities</span>
+          </motion.div>
+
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
-            Building digital <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-indigo-500">
-              experiences
+            Hi, I'm{" "}
+            <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>
+              Alex Rivera
             </span>
           </h1>
-          <p className="text-lg text-muted-foreground mb-8 max-w-lg font-mono">
-            I'm Alex Rivera, a full-stack developer specializing in React, TypeScript, and Node.js. 
-            I craft scalable, polished products that people love to use.
+          <p className="text-2xl md:text-3xl font-bold mb-6 text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #38bdf8, #818cf8)" }}>
+            Full-Stack Developer
+          </p>
+          <p className="text-lg text-muted-foreground mb-10 max-w-lg leading-relaxed">
+            I craft scalable, polished digital products using React, TypeScript, and Node.js — the kind that people love to use and companies rely on.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center h-12 px-8 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all"
+              className="inline-flex items-center justify-center h-12 px-8 rounded-full font-bold text-white transition-all hover:scale-105 hover:shadow-2xl"
+              style={{ background: "linear-gradient(135deg, #a855f7, #ec4899)", boxShadow: "0 0 30px rgba(168,85,247,0.4)" }}
             >
-              View Work
+              View My Work
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center h-12 px-8 rounded-md bg-secondary text-foreground font-semibold hover:bg-secondary/80 transition-all group border border-white/5"
+              className="inline-flex items-center justify-center h-12 px-8 rounded-full font-bold transition-all border hover:scale-105 group"
+              style={{ borderColor: "rgba(168,85,247,0.5)", color: "#c084fc" }}
             >
               Get in touch
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
+
+          {/* Stats row */}
+          <div className="flex gap-8 mt-12">
+            {[
+              { value: "5+", label: "Years Experience" },
+              { value: "40+", label: "Projects Shipped" },
+              { value: "15+", label: "Happy Clients" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <p className="text-2xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}>
+                  {stat.value}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </motion.div>
-        
+
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="relative hidden lg:block"
+          className="relative hidden lg:flex items-center justify-center"
         >
-          <div className="aspect-square rounded-2xl bg-secondary/30 border border-white/5 overflow-hidden relative group">
-             <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent mix-blend-overlay z-10" />
-             <div className="w-full h-full p-8 flex flex-col font-mono text-sm text-muted-foreground/70">
-                <div className="flex gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-destructive/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                </div>
-                <div className="flex-1 overflow-hidden opacity-50 select-none">
-                  <p className="text-primary">{`const developer = {`}</p>
-                  <p className="pl-4">{`name: "Alex Rivera",`}</p>
-                  <p className="pl-4">{`role: "Full-Stack Engineer",`}</p>
-                  <p className="pl-4">{`location: "San Francisco, CA",`}</p>
-                  <p className="pl-4">{`skills: ["React", "TypeScript", "Node.js"],`}</p>
-                  <p className="pl-4">{`passions: ["Clean Code", "UX/UI", "Performance"],`}</p>
-                  <p className="pl-4">{`status: "Available for new opportunities"`}</p>
-                  <p>{`};`}</p>
-                  <br />
-                  <p className="text-primary">{`function execute() {`}</p>
-                  <p className="pl-4">{`return developer.build();`}</p>
-                  <p>{`}`}</p>
-                </div>
-             </div>
+          {/* Glowing avatar ring */}
+          <div className="relative w-80 h-80">
+            <div className="absolute inset-0 rounded-full animate-spin" style={{ animationDuration: "8s", background: "conic-gradient(from 0deg, #a855f7, #ec4899, #f97316, #38bdf8, #a855f7)", padding: "3px" }}>
+              <div className="w-full h-full rounded-full bg-background" />
+            </div>
+            <div className="absolute inset-[6px] rounded-full overflow-hidden" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }}>
+              {/* Avatar placeholder with initials */}
+              <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1e0a3c, #2d0a2e)" }}>
+                <span className="text-8xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>AR</span>
+              </div>
+            </div>
+
+            {/* Floating tech badges */}
+            {[
+              { label: "React", color: "#61DAFB", top: "-10%", right: "-15%", delay: 0 },
+              { label: "TypeScript", color: "#3178C6", bottom: "5%", right: "-20%", delay: 0.5 },
+              { label: "Node.js", color: "#339933", bottom: "-5%", left: "-5%", delay: 1 },
+              { label: "Next.js", color: "#818cf8", top: "10%", left: "-20%", delay: 1.5 },
+            ].map((badge) => (
+              <motion.div
+                key={badge.label}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: badge.delay + 0.8, duration: 0.4, type: "spring" }}
+                className="absolute px-3 py-1.5 rounded-full text-xs font-bold text-white"
+                style={{
+                  top: badge.top,
+                  bottom: badge.bottom,
+                  left: badge.left,
+                  right: badge.right,
+                  background: `${badge.color}22`,
+                  border: `1px solid ${badge.color}66`,
+                  color: badge.color,
+                  backdropFilter: "blur(8px)",
+                }}
+              >
+                {badge.label}
+              </motion.div>
+            ))}
           </div>
-          {/* Abstract glow */}
-          <div className="absolute -inset-4 bg-primary/20 blur-3xl -z-10 rounded-full opacity-50" />
+
+          {/* Glow behind */}
+          <div className="absolute inset-0 -z-10 blur-3xl opacity-40 rounded-full" style={{ background: "radial-gradient(circle, rgba(168,85,247,0.5), rgba(236,72,153,0.3), transparent)" }} />
         </motion.div>
       </div>
     </Section>
