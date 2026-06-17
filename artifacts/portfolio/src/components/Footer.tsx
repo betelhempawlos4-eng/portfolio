@@ -5,7 +5,7 @@ export function Footer() {
         <p className="font-mono text-sm text-muted-foreground">
           Designed & Built by{" "}
           <span className="font-bold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}>
-            Alex Rivera
+            Betelhem Pawlos Kefyalew
           </span>
         </p>
       </div>

@@ -42,7 +42,7 @@ export function Navbar() {
           className="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text"
           style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}
         >
-          AR<span className="text-foreground">.</span>
+          BPK<span className="text-foreground">.</span>
         </a>
 
         <div className="hidden md:flex items-center space-x-8">

@@ -27,13 +27,13 @@ export function Hero() {
             style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(56,189,248,0.15))", borderColor: "rgba(168,85,247,0.4)", color: "#c084fc" }}
           >
             <BookOpen size={14} />
-            <span>Aspiring Computer Science Graduate</span>
+            <span>Developer · Researcher · University Applicant</span>
           </motion.div>
 
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
             Hi, I'm{" "}
             <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>
-              Alex Rivera
+              Betelhem Pawlos Kefyalew
             </span>
           </h1>
           <p className="text-2xl md:text-3xl font-bold mb-6 text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #38bdf8, #818cf8)" }}>
@@ -95,7 +95,7 @@ export function Hero() {
             </div>
             <div className="absolute inset-[6px] rounded-full overflow-hidden" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }}>
               <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1e0a3c, #2d0a2e)" }}>
-                <span className="text-8xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>AR</span>
+                <span className="text-6xl font-extrabold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>BPK</span>
               </div>
             </div>
 
