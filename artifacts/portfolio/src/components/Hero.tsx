@@ -10,7 +10,7 @@ function HeroPhoto() {
     <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1e0a3c, #2d0a2e)" }}>
       {!failed && (
         <img
-          src="/photos/hero.jpg"
+          src="/photos/hero.png"
           alt="Betelhem Pawlos Kefyalew"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
