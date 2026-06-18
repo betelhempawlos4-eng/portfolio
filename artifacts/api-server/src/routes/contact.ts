@@ -6,6 +6,7 @@ import {
   ListContactMessagesResponseItem,
   ListContactMessagesResponse,
 } from "@workspace/api-zod";
+import { sendContactNotification } from "../mailer";
 
 const router: IRouter = Router();
 
@@ -22,6 +23,13 @@ router.post("/contact", async (req, res): Promise<void> => {
     .returning();
 
   req.log.info({ id: msg.id }, "Contact message saved");
+
+  sendContactNotification({
+    fromName: parsed.data.name,
+    fromEmail: parsed.data.email,
+    message: parsed.data.message,
+  }).catch(() => {});
+
   res.status(201).json(ListContactMessagesResponseItem.parse(msg));
 });
 
