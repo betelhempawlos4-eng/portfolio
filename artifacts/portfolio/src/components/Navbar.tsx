@@ -1,6 +1,20 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
+function NavAvatar() {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="w-9 h-9 rounded-full overflow-hidden border-2 flex-shrink-0"
+      style={{ borderColor: "rgba(168,85,247,0.7)", boxShadow: "0 0 12px rgba(168,85,247,0.4)" }}>
+      {failed ? (
+        <div className="w-full h-full" style={{ background: "linear-gradient(135deg, #a855f7, #ec4899)" }} />
+      ) : (
+        <img src="/photos/avatar.png" alt="BPK" onError={() => setFailed(true)} className="w-full h-full object-cover" />
+      )}
+    </div>
+  );
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,10 +53,13 @@ export function Navbar() {
       <div className="container mx-auto px-6 md:px-12 max-w-6xl flex items-center justify-between">
         <a
           href="#home"
-          className="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text"
-          style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}
+          className="flex items-center gap-2.5"
         >
-          BPK<span className="text-foreground">.</span>
+          <NavAvatar />
+          <span className="text-2xl font-extrabold tracking-tight text-transparent bg-clip-text"
+            style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899)" }}>
+            BPK<span className="text-foreground">.</span>
+          </span>
         </a>
 
         <div className="hidden md:flex items-center space-x-8">
