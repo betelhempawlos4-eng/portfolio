@@ -39,10 +39,7 @@ function PhotoSlot({ slot }: { slot: typeof slots[number] }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      initial={{ opacity: 1, y: 0 }}
       whileHover={{ y: -10, scale: 1.05 }}
       className={`${slot.size} relative flex items-center justify-center overflow-hidden border-2 transition-all duration-300`}
       style={{

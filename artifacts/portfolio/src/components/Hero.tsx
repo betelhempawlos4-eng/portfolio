@@ -3,6 +3,15 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Section } from "./Section";
 
+function SidePhoto({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? (
+    <div className="w-full h-full" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }} />
+  ) : (
+    <img src={src} alt="" onError={() => setFailed(true)} className="w-full h-full object-cover" />
+  );
+}
+
 function HeroPhoto() {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -108,8 +117,10 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="relative hidden lg:flex items-center justify-center"
+          style={{ width: 340, height: 340 }}
         >
-          <div className="relative w-80 h-80">
+          {/* Main center photo */}
+          <div className="relative w-64 h-64">
             <div
               className="absolute inset-0 rounded-full animate-spin"
               style={{ animationDuration: "8s", background: "conic-gradient(from 0deg, #a855f7, #ec4899, #f97316, #38bdf8, #a855f7)", padding: "3px" }}
@@ -119,33 +130,22 @@ export function Hero() {
             <div className="absolute inset-[6px] rounded-full overflow-hidden" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }}>
               <HeroPhoto />
             </div>
+          </div>
 
-            {[
-              { label: "React", color: "#61DAFB", top: "-10%", right: "-15%" },
-              { label: "TypeScript", color: "#3178C6", bottom: "5%", right: "-20%" },
-              { label: "Research", color: "#f97316", bottom: "-5%", left: "-5%" },
-              { label: "Next.js", color: "#818cf8", top: "10%", left: "-20%" },
-            ].map((badge, i) => (
-              <motion.div
-                key={badge.label}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.3 + 0.8, duration: 0.4, type: "spring" }}
-                className="absolute px-3 py-1.5 rounded-full text-xs font-bold"
-                style={{
-                  top: badge.top,
-                  bottom: badge.bottom,
-                  left: badge.left,
-                  right: badge.right,
-                  background: `${badge.color}22`,
-                  border: `1px solid ${badge.color}66`,
-                  color: badge.color,
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                {badge.label}
-              </motion.div>
-            ))}
+          {/* Top-left photo */}
+          <div
+            className="absolute w-24 h-24 rounded-full overflow-hidden border-2"
+            style={{ top: 0, left: 0, borderColor: "rgba(168,85,247,0.7)", boxShadow: "0 0 20px rgba(168,85,247,0.4)" }}
+          >
+            <SidePhoto src="/photos/photo-1.png" />
+          </div>
+
+          {/* Bottom-right photo */}
+          <div
+            className="absolute w-24 h-24 rounded-full overflow-hidden border-2"
+            style={{ bottom: 0, right: 0, borderColor: "rgba(56,189,248,0.7)", boxShadow: "0 0 20px rgba(56,189,248,0.4)" }}
+          >
+            <SidePhoto src="/photos/photo-3.png" />
           </div>
 
           <div className="absolute inset-0 -z-10 blur-3xl opacity-40 rounded-full" style={{ background: "radial-gradient(circle, rgba(168,85,247,0.5), rgba(236,72,153,0.3), transparent)" }} />
