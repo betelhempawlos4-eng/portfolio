@@ -77,6 +77,14 @@ const certificates: Certificate[] = [
     glow: "rgba(168,85,247,0.35)",
     file: "/certificates/ict-club.png",
   },
+  {
+    title: "Data Analytics & Visualization Using Python",
+    issuer: "INFNOVA Technologies",
+    year: "July 2026",
+    color: "#f97316",
+    glow: "rgba(249,115,22,0.35)",
+    file: "/certificates/infnova-data-analytics.png",
+  },
 ];
 
 const placeholders = [
