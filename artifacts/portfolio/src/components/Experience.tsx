@@ -57,6 +57,15 @@ const experiences = [
     glow: "rgba(249,115,22,0.25)",
   },
   {
+    role: "Founder & CEO",
+    company: "B*P ProApp",
+    period: "Current",
+    description: "Founded B*P ProApp — a tech company focused on building innovative digital products and apps. Leading product vision, development, and design from the ground up, turning ideas into real-world software solutions.",
+    tech: ["Entrepreneurship", "Product Design", "App Development", "Leadership"],
+    color: "#ec4899",
+    glow: "rgba(236,72,153,0.25)",
+  },
+  {
     role: "Intern & IOY Ambassador",
     company: "International United Nations",
     period: "2026 — 2027",
