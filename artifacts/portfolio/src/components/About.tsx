@@ -1,30 +1,37 @@
-import { SiReact, SiTypescript, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiPostgresql, SiDocker, SiGraphql, SiPrisma } from "react-icons/si";
+import { SiReact, SiJavascript, SiHtml5, SiFigma, SiNodedotjs, SiTailwindcss, SiPython, SiCanva } from "react-icons/si";
 import { Section } from "./Section";
 import { motion } from "framer-motion";
+import { BookOpen, Heart, Users, Palette, Paintbrush } from "lucide-react";
 
 const skills = [
+  { name: "HTML/CSS", icon: SiHtml5, color: "#E34F26", glow: "rgba(227,79,38,0.3)" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", glow: "rgba(247,223,30,0.3)" },
   { name: "React", icon: SiReact, color: "#61DAFB", glow: "rgba(97,218,251,0.3)" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", glow: "rgba(49,120,198,0.3)" },
-  { name: "Node.js", icon: SiNodedotjs, color: "#6ead3a", glow: "rgba(110,173,58,0.3)" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", glow: "rgba(255,255,255,0.2)" },
   { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4", glow: "rgba(6,182,212,0.3)" },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1", glow: "rgba(65,105,225,0.3)" },
-  { name: "GraphQL", icon: SiGraphql, color: "#E10098", glow: "rgba(225,0,152,0.3)" },
-  { name: "Docker", icon: SiDocker, color: "#2496ED", glow: "rgba(36,150,237,0.3)" },
-  { name: "Prisma", icon: SiPrisma, color: "#a78bfa", glow: "rgba(167,139,250,0.3)" },
+  { name: "Figma", icon: SiFigma, color: "#F24E1E", glow: "rgba(242,78,30,0.3)" },
+  { name: "Canva", icon: SiCanva, color: "#00C4CC", glow: "rgba(0,196,204,0.3)" },
+  { name: "Design Tools", icon: Paintbrush, color: "#FF9A00", glow: "rgba(255,154,0,0.3)" },
+  { name: "Node.js", icon: SiNodedotjs, color: "#6ead3a", glow: "rgba(110,173,58,0.3)" },
+  { name: "Python", icon: SiPython, color: "#3776AB", glow: "rgba(55,118,171,0.3)" },
 ];
 
 const highlights = [
-  { label: "Languages", value: "TypeScript, JavaScript, Python, SQL" },
-  { label: "Frontend", value: "React, Next.js, Tailwind, Framer Motion" },
-  { label: "Backend", value: "Node.js, Express, GraphQL, REST APIs" },
-  { label: "Databases", value: "PostgreSQL, MongoDB, Redis, Prisma" },
+  { label: "Frontend", value: "HTML, CSS, JavaScript, React, Tailwind CSS" },
+  { label: "Design", value: "Figma, Canva, Adobe Photoshop, UI/UX Design" },
+  { label: "Backend", value: "Node.js, Python, REST APIs (beginner–intermediate)" },
+  { label: "Other", value: "AI tools, Android development basics" },
+];
+
+const hobbies = [
+  { icon: BookOpen, label: "Reading", desc: "Spiritual & educational books", color: "#a855f7" },
+  { icon: Users, label: "Self-development talks", desc: "Discussing growth & personal development", color: "#ec4899" },
+  { icon: Palette, label: "Designing", desc: "UI/UX, graphics & visual creativity", color: "#38bdf8" },
+  { icon: Heart, label: "Community", desc: "Club leadership & teamwork", color: "#34d399" },
 ];
 
 export function About() {
   return (
     <Section id="about" className="relative overflow-hidden">
-      {/* Background accent */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute top-0 right-0 w-[600px] h-[400px] rounded-full blur-[150px] opacity-20" style={{ background: "radial-gradient(circle, #a855f7, #ec4899)" }} />
       </div>
@@ -55,10 +62,10 @@ export function About() {
             className="md:col-span-2 space-y-4"
           >
             <p className="text-muted-foreground leading-relaxed">
-              Hey! I'm Betelhem, a passionate developer and researcher who loves turning ideas into real, meaningful digital products. What started as curiosity about how technology works grew into a deep commitment to building software that makes a difference in people's lives.
+              Hey! I'm Betelhem, a frontend developer, graphics designer, and aspiring full-stack developer. I love turning ideas into beautiful, functional digital experiences — whether that's a clean UI, a striking graphic, or a smart web app.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              I care deeply about every detail — from clean backend logic to intuitive, beautiful interfaces. I believe great software should feel effortless to use, and I pour that belief into every project I build.
+              Beyond code and design, I'm passionate about self-development — I love reading spiritual and educational books, and I enjoy meaningful conversations about personal growth. I believe that the best developers are also curious, empathetic human beings.
             </p>
             <div className="mt-6 space-y-3">
               {highlights.map((h) => (
@@ -71,7 +78,7 @@ export function About() {
           </motion.div>
 
           <div className="md:col-span-3">
-            <h3 className="text-lg font-bold mb-6 text-muted-foreground uppercase tracking-widest text-sm">Core Technologies</h3>
+            <h3 className="text-sm font-bold mb-6 text-muted-foreground uppercase tracking-widest">Core Technologies & Tools</h3>
             <div className="grid grid-cols-3 gap-3">
               {skills.map((skill, index) => (
                 <motion.div
@@ -96,12 +103,43 @@ export function About() {
                   }}
                 >
                   <skill.icon className="w-8 h-8 mb-2.5" style={{ color: skill.color }} />
-                  <span className="text-xs font-bold" style={{ color: skill.color }}>{skill.name}</span>
+                  <span className="text-xs font-bold text-center" style={{ color: skill.color }}>{skill.name}</span>
                 </motion.div>
               ))}
             </div>
           </div>
         </div>
+
+        {/* Hobbies & Interests */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h3 className="text-sm font-bold mb-6 text-muted-foreground uppercase tracking-widest">Hobbies & Interests</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {hobbies.map((h, i) => (
+              <motion.div
+                key={h.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="flex flex-col gap-3 p-5 rounded-2xl border"
+                style={{ background: `${h.color}08`, borderColor: `${h.color}30` }}
+              >
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${h.color}20` }}>
+                  <h.icon size={20} style={{ color: h.color }} />
+                </div>
+                <div>
+                  <p className="font-bold text-sm" style={{ color: h.color }}>{h.label}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{h.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </Section>
   );

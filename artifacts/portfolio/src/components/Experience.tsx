@@ -3,32 +3,41 @@ import { Section } from "./Section";
 
 const experiences = [
   {
-    role: "Senior Frontend Engineer",
-    company: "Acme Corp",
-    period: "2021 — Present",
-    description: "Led frontend architecture for the core product dashboard, serving 200k+ users. Mentored junior developers and introduced modern testing practices, reducing production bug reports by 30%.",
-    tech: ["React", "TypeScript", "Next.js", "GraphQL"],
+    role: "Head / Merd",
+    company: "Interact Club",
+    period: "Current",
+    description: "Leading the Interact Club — organising community service activities, coordinating members, and representing the club in school events. Responsible for planning meetings, initiatives, and outreach programmes.",
+    tech: ["Leadership", "Community Service", "Event Planning", "Communication"],
     color: "#a855f7",
     glow: "rgba(168,85,247,0.25)",
   },
   {
-    role: "Full-Stack Developer",
-    company: "TechNova Solutions",
-    period: "2019 — 2021",
-    description: "Developed and maintained multiple client projects ranging from e-commerce platforms to internal CRM tools. Migrated legacy PHP applications to modern Node.js backends, cutting page load times by 60%.",
-    tech: ["Node.js", "Express", "React", "PostgreSQL"],
+    role: "Chair / President",
+    company: "Agriculture Club",
+    period: "Current",
+    description: "Serving as Chair and President of the Agriculture Club — driving agricultural awareness projects, leading discussions on sustainable practices, and managing club activities and members.",
+    tech: ["Leadership", "Project Management", "Sustainability", "Teamwork"],
+    color: "#34d399",
+    glow: "rgba(52,211,153,0.25)",
+  },
+  {
+    role: "Secretary",
+    company: "STEM Club",
+    period: "Current",
+    description: "Managing records, communications, and meeting notes for the STEM Club. Supporting club operations and helping coordinate STEM-related events and activities for students.",
+    tech: ["Organisation", "STEM", "Record Keeping", "Communication"],
+    color: "#38bdf8",
+    glow: "rgba(56,189,248,0.25)",
+  },
+  {
+    role: "Member",
+    company: "ICT Club",
+    period: "Current",
+    description: "Active member of the ICT Club — participating in technology workshops, collaborative projects, and skill-building sessions focused on programming, digital tools, and innovation.",
+    tech: ["Programming", "Technology", "Collaboration", "Innovation"],
     color: "#ec4899",
     glow: "rgba(236,72,153,0.25)",
   },
-  {
-    role: "Frontend Developer",
-    company: "Creative Studio X",
-    period: "2018 — 2019",
-    description: "Built interactive landing pages and marketing websites for high-profile clients including Fortune 500 brands. Collaborated closely with designers to ensure pixel-perfect implementations across all devices.",
-    tech: ["JavaScript", "HTML/CSS", "Vue.js", "Figma"],
-    color: "#38bdf8",
-    glow: "rgba(56,189,248,0.25)",
-  }
 ];
 
 export function Experience() {
@@ -45,7 +54,7 @@ export function Experience() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#38bdf8" }}>04. where i've worked</p>
+          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#38bdf8" }}>04. leadership & clubs</p>
           <h2 className="text-4xl md:text-5xl font-extrabold">
             My
             <span className="text-transparent bg-clip-text mx-3" style={{ backgroundImage: "linear-gradient(135deg, #38bdf8, #818cf8, #a855f7)" }}>
@@ -55,10 +64,9 @@ export function Experience() {
         </motion.div>
 
         <div className="max-w-3xl mx-auto relative">
-          {/* Vertical gradient line */}
           <div
             className="absolute left-8 top-0 bottom-0 w-0.5 hidden md:block"
-            style={{ background: "linear-gradient(to bottom, #a855f7, #ec4899, #38bdf8)" }}
+            style={{ background: "linear-gradient(to bottom, #a855f7, #34d399, #38bdf8, #ec4899)" }}
           />
 
           <div className="space-y-8">
@@ -71,7 +79,6 @@ export function Experience() {
                 transition={{ duration: 0.5, delay: index * 0.15 }}
                 className="md:pl-24 relative"
               >
-                {/* Timeline dot */}
                 <div
                   className="hidden md:flex absolute left-[22px] top-6 w-5 h-5 rounded-full items-center justify-center"
                   style={{ background: exp.color, boxShadow: `0 0 16px ${exp.glow}` }}

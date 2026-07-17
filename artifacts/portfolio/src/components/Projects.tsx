@@ -1,54 +1,100 @@
-import { Github, ExternalLink } from "lucide-react";
+import { Github, ExternalLink, Plus } from "lucide-react";
 import { Section } from "./Section";
 import { motion } from "framer-motion";
 
-import cloudsyncImg from "@/assets/projects/cloudsync.png";
-import chatuiImg from "@/assets/projects/chatui.png";
-import devmetricsImg from "@/assets/projects/devmetrics.png";
-import ecotrackImg from "@/assets/projects/ecotrack.png";
+type Project = {
+  title: string;
+  description: string;
+  tech: string[];
+  gradient: string;
+  accent: string;
+  glow: string;
+  links: { github: string; live: string };
+  image?: string;
+  placeholder?: boolean;
+  comingSoon?: boolean;
+};
 
-const projects = [
+const projects: Project[] = [
   {
-    title: "CloudSync Dashboard",
-    description: "A comprehensive analytics platform for cloud infrastructure. Features real-time resource monitoring, cost optimization suggestions, and predictive scaling models that have saved clients an average of 34% on cloud spend.",
-    tech: ["React", "TypeScript", "Tailwind", "Recharts"],
-    image: cloudsyncImg,
-    gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    title: "EduAI",
+    description: "An AI-powered educational platform designed to personalise learning experiences for students. EduAI adapts content to individual learning styles, provides smart quizzes, and helps students track their academic progress with intelligent recommendations.",
+    tech: ["React", "AI/ML", "Node.js", "JavaScript"],
+    gradient: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
     accent: "#a855f7",
     glow: "rgba(168,85,247,0.4)",
-    links: { github: "#", live: "#" }
+    links: { github: "#", live: "#" },
   },
   {
-    title: "OpenAI Chat UI",
-    description: "A sleek, modern interface for interacting with LLMs. Includes conversation history, smart prompt templates, streaming responses with markdown support, and a context window visualizer.",
-    tech: ["Next.js", "OpenAI API", "Framer Motion", "Zustand"],
-    image: chatuiImg,
-    gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-    accent: "#ec4899",
-    glow: "rgba(236,72,153,0.4)",
-    links: { github: "#", live: "#" }
-  },
-  {
-    title: "DevMetrics",
-    description: "An engineering productivity tool that integrates with GitHub to provide actionable insights into code review speed, merge times, and sprint velocity. Used by 3 engineering teams with 50+ developers.",
-    tech: ["React", "Node.js", "PostgreSQL", "GitHub API"],
-    image: devmetricsImg,
-    gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+    title: "Portfolio Website",
+    description: "This very portfolio — a fully responsive, animated personal website built with React and Vite. Features dark theme design, smooth scroll animations, a working contact form with email notifications, and PostgreSQL backend storage.",
+    tech: ["React", "TypeScript", "Tailwind", "Node.js", "PostgreSQL"],
+    gradient: "linear-gradient(135deg, #38bdf8 0%, #818cf8 100%)",
     accent: "#38bdf8",
     glow: "rgba(56,189,248,0.4)",
-    links: { github: "#", live: "#" }
+    links: { github: "#", live: "#" },
   },
   {
-    title: "EcoTrack App",
-    description: "A personal carbon footprint tracker that gamifies sustainability. Users log daily activities, earn badges for hitting green milestones, and see their cumulative environmental impact over time with beautiful D3 charts.",
-    tech: ["React Native", "Express", "MongoDB", "D3.js"],
-    image: ecotrackImg,
-    gradient: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
+    title: "Add Your Project",
+    description: "Have another project to showcase? This slot is reserved for your next great work — whether it's a web app, a design project, a mobile app, or anything else you've built.",
+    tech: ["Coming Soon"],
+    gradient: "linear-gradient(135deg, #34d399 0%, #38bdf8 100%)",
     accent: "#34d399",
     glow: "rgba(52,211,153,0.4)",
-    links: { github: "#", live: "#" }
-  }
+    links: { github: "#", live: "#" },
+    comingSoon: true,
+  },
+  {
+    title: "Add Your Project",
+    description: "Space reserved for your next project. Share your GitHub link, live demo, project photo, and description — and this card will come to life.",
+    tech: ["Coming Soon"],
+    gradient: "linear-gradient(135deg, #f97316 0%, #fbbf24 100%)",
+    accent: "#f97316",
+    glow: "rgba(249,115,22,0.4)",
+    links: { github: "#", live: "#" },
+    comingSoon: true,
+  },
 ];
+
+function ProjectImage({ project }: { project: Project }) {
+  if (project.comingSoon) {
+    return (
+      <div className="relative aspect-video overflow-hidden flex items-center justify-center" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="absolute inset-0 opacity-20" style={{ background: project.gradient }} />
+        <div className="relative z-10 flex flex-col items-center gap-3 text-center px-8">
+          <div className="w-14 h-14 rounded-2xl border-2 border-dashed flex items-center justify-center" style={{ borderColor: `${project.accent}60` }}>
+            <Plus size={24} style={{ color: project.accent }} />
+          </div>
+          <p className="text-sm font-bold" style={{ color: project.accent }}>Coming Soon</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative aspect-video overflow-hidden group">
+      <div className="absolute inset-0" style={{ background: project.gradient, opacity: 0.85 }} />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <h3 className="text-2xl font-extrabold text-white/80 tracking-tight">{project.title}</h3>
+      </div>
+      <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <a
+          href={project.links.github}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/60 text-white text-sm font-bold backdrop-blur-sm border border-white/20 hover:bg-black/80 transition-all"
+        >
+          <Github size={16} /> Code
+        </a>
+        <a
+          href={project.links.live}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-bold"
+          style={{ background: project.gradient }}
+        >
+          <ExternalLink size={16} /> Live Demo
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export function Projects() {
   return (
@@ -76,7 +122,7 @@ export function Projects() {
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <motion.div
-              key={project.title}
+              key={project.title + index}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -96,36 +142,8 @@ export function Projects() {
                 (e.currentTarget as HTMLElement).style.borderColor = `${project.accent}33`;
               }}
             >
-              {/* Image with gradient overlay */}
-              <div className="relative aspect-video overflow-hidden">
-                <div
-                  className="absolute inset-0 z-10 opacity-60 group-hover:opacity-30 transition-opacity duration-500"
-                  style={{ background: project.gradient }}
-                />
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
-                />
-                {/* Links overlay */}
-                <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.links.github}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/60 text-white text-sm font-bold backdrop-blur-sm border border-white/20 hover:bg-black/80 transition-all"
-                  >
-                    <Github size={16} /> Code
-                  </a>
-                  <a
-                    href={project.links.live}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-bold"
-                    style={{ background: project.gradient }}
-                  >
-                    <ExternalLink size={16} /> Live Demo
-                  </a>
-                </div>
-              </div>
+              <ProjectImage project={project} />
 
-              {/* Content */}
               <div className="p-7 flex flex-col flex-1">
                 <h3 className="text-xl font-extrabold mb-3" style={{ color: project.accent }}>{project.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-5 flex-1">{project.description}</p>
@@ -144,6 +162,20 @@ export function Projects() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-8 p-6 rounded-2xl border border-dashed text-center"
+          style={{ borderColor: "rgba(168,85,247,0.3)", background: "rgba(168,85,247,0.04)" }}
+        >
+          <p className="text-muted-foreground text-sm">
+            <span className="font-bold" style={{ color: "#a855f7" }}>More projects coming soon.</span>{" "}
+            Just let me know and I'll add your project links, photos, and descriptions here.
+          </p>
+        </motion.div>
       </div>
     </Section>
   );
