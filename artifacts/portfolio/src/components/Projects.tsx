@@ -23,7 +23,7 @@ const projects: Project[] = [
     gradient: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
     accent: "#a855f7",
     glow: "rgba(168,85,247,0.4)",
-    links: { github: "#", live: "#" },
+    links: { github: "#", live: "https://eduai-3k9k.onrender.com/" },
   },
   {
     title: "Sign Language Translator",
@@ -95,19 +95,32 @@ function ProjectImage({ project }: { project: Project }) {
         <h3 className="text-2xl font-extrabold text-white/80 tracking-tight">{project.title}</h3>
       </div>
       <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <a
-          href={project.links.github}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/60 text-white text-sm font-bold backdrop-blur-sm border border-white/20 hover:bg-black/80 transition-all"
-        >
-          <Github size={16} /> Code
-        </a>
-        <a
-          href={project.links.live}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-bold"
-          style={{ background: project.gradient }}
-        >
-          <ExternalLink size={16} /> Live Demo
-        </a>
+        {project.links.github !== "#" && (
+          <a
+            href={project.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/60 text-white text-sm font-bold backdrop-blur-sm border border-white/20 hover:bg-black/80 transition-all"
+          >
+            <Github size={16} /> Code
+          </a>
+        )}
+        {project.links.live !== "#" && (
+          <a
+            href={project.links.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-bold"
+            style={{ background: project.gradient }}
+          >
+            <ExternalLink size={16} /> Live Demo
+          </a>
+        )}
+        {project.links.github === "#" && project.links.live === "#" && (
+          <span className="px-5 py-2.5 rounded-full bg-black/60 text-white/50 text-sm font-bold backdrop-blur-sm border border-white/10">
+            Links coming soon
+          </span>
+        )}
       </div>
     </div>
   );
