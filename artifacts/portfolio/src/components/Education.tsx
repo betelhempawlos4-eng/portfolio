@@ -1,47 +1,27 @@
 import { motion } from "framer-motion";
 import { Section } from "./Section";
-import { GraduationCap, Award, BookOpen } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 const education = [
   {
-    degree: "B.Sc. Computer Science",
-    institution: "University of California, Berkeley",
-    period: "2020 — 2024",
-    gpa: "3.92 / 4.0",
-    description: "Specialising in Human-Computer Interaction and Distributed Systems. Active member of the Berkeley AI Research (BAIR) student group and the ACM chapter.",
+    degree: "Secondary School Education",
+    institution: "Naticity Girls' Catholic School",
+    period: "Current",
+    gpa: "",
+    description: "Studying at Naticity Girls' Catholic School in Addis Ababa — an all-girls Catholic institution known for academic excellence and strong values. Active in multiple clubs and leadership roles throughout my time here.",
     highlights: [
-      "Dean's List — All 8 semesters",
-      "Undergraduate Research Award 2023",
-      "Capstone: AI-assisted accessibility tools for the visually impaired",
+      "Head / Merd of Interact Club",
+      "Chair & President of Agriculture Club",
+      "Secretary of STEM Club",
+      "Member of ICT Club & Youth Aid Club",
+      "Campus Ambassador",
+      "IOY Ambassador — United Nations 2026–2027",
     ],
-    courses: ["Algorithms", "Operating Systems", "Machine Learning", "HCI", "Distributed Systems", "Computer Vision"],
+    courses: ["ICT / Computer Studies", "Basic Graphic Design", "Sciences", "Mathematics", "English"],
     color: "#a855f7",
     glow: "rgba(168,85,247,0.3)",
     icon: GraduationCap,
   },
-  {
-    degree: "High School Diploma — Sciences Stream",
-    institution: "San Francisco International High School",
-    period: "2016 — 2020",
-    gpa: "98% Average",
-    description: "Graduated top of the year. Founded the school's first Coding Club, which grew to 60 members. Led a team to 2nd place at the State Science Fair with a machine learning plant-disease detector.",
-    highlights: [
-      "Valedictorian 2020",
-      "State Science Fair — 2nd Place",
-      "National Merit Scholarship Finalist",
-    ],
-    courses: ["AP Computer Science A", "AP Calculus BC", "AP Physics C", "AP Statistics"],
-    color: "#38bdf8",
-    glow: "rgba(56,189,248,0.3)",
-    icon: BookOpen,
-  },
-];
-
-const certifications = [
-  { name: "AWS Solutions Architect – Associate", issuer: "Amazon Web Services", year: "2023", color: "#f97316" },
-  { name: "Google Professional Data Engineer", issuer: "Google Cloud", year: "2023", color: "#fbbf24" },
-  { name: "Meta Front-End Developer Certificate", issuer: "Meta / Coursera", year: "2022", color: "#818cf8" },
-  { name: "MongoDB Associate Developer", issuer: "MongoDB University", year: "2022", color: "#34d399" },
 ];
 
 export function Education() {
@@ -100,9 +80,6 @@ export function Education() {
                   <span className="text-xs font-mono px-3 py-1 rounded-full border" style={{ color: edu.color, borderColor: `${edu.color}40` }}>
                     {edu.period}
                   </span>
-                  <span className="flex items-center gap-1.5 text-sm font-bold" style={{ color: edu.color }}>
-                    <Award size={14} /> GPA: {edu.gpa}
-                  </span>
                 </div>
               </div>
 
@@ -131,47 +108,6 @@ export function Education() {
           ))}
         </div>
 
-        {/* Certifications */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-8"
-        >
-          <h3 className="text-2xl font-extrabold mb-8">
-            Certifications &amp;
-            <span className="text-transparent bg-clip-text ml-2" style={{ backgroundImage: "linear-gradient(135deg, #f97316, #fbbf24)" }}>
-              Credentials
-            </span>
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {certifications.map((cert, i) => (
-              <motion.div
-                key={cert.name}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                className="p-5 rounded-2xl border text-center transition-all duration-300"
-                style={{ background: `${cert.color}10`, borderColor: `${cert.color}30` }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${cert.color}40`;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                }}
-              >
-                <div className="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center" style={{ background: `${cert.color}25` }}>
-                  <Award size={18} style={{ color: cert.color }} />
-                </div>
-                <p className="text-sm font-bold leading-snug mb-1">{cert.name}</p>
-                <p className="text-xs text-muted-foreground">{cert.issuer}</p>
-                <p className="text-xs font-mono mt-2" style={{ color: cert.color }}>{cert.year}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </Section>
   );
