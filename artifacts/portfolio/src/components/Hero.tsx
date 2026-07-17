@@ -59,11 +59,11 @@ export function Hero() {
             style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(56,189,248,0.15))", borderColor: "rgba(168,85,247,0.4)", color: "#c084fc" }}
           >
             <BookOpen size={14} />
-            <span>Developer · Researcher · University Applicant</span>
+            <span>Developer · Researcher · Creator</span>
           </motion.div>
 
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
-            Hi, I'm{" "}
+            I'm{" "}
             <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #f97316)" }}>
               Betelhem Pawlos Kefyalew
             </span>
