@@ -49,12 +49,21 @@ const experiences = [
   },
   {
     role: "Campus Ambassador",
-    company: "Campus Representative",
+    company: "International Model United Nations",
     period: "Current",
-    description: "Serving as a Campus Ambassador — representing the institution, promoting opportunities and programmes to fellow students, and acting as a bridge between students and external organisations.",
+    description: "Serving as a Campus Ambassador for the International Model United Nations (IMUN) — promoting IMUN programmes and opportunities to fellow students, recruiting participants, and acting as the bridge between the school community and the organisation.",
     tech: ["Representation", "Public Speaking", "Networking", "Leadership"],
     color: "#f97316",
     glow: "rgba(249,115,22,0.25)",
+  },
+  {
+    role: "Intern",
+    company: "International Model United Nations",
+    period: "Current",
+    description: "Interning at the International Model United Nations (IMUN) — gaining hands-on experience in global affairs, diplomacy, and youth leadership. Supporting IMUN events, sessions, and initiatives that connect young people with the UN's mission and values.",
+    tech: ["Diplomacy", "Youth Leadership", "UN Affairs", "International Relations"],
+    color: "#818cf8",
+    glow: "rgba(129,140,248,0.25)",
   },
   {
     role: "Founder & CEO",
