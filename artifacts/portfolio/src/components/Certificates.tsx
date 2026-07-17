@@ -69,6 +69,14 @@ const certificates: Certificate[] = [
     glow: "rgba(52,211,153,0.35)",
     file: "/certificates/youth-aid-club.png",
   },
+  {
+    title: "ICT Club & Basic Graphic Design",
+    issuer: "Certificate of Achievement",
+    year: "6/26/2026",
+    color: "#a855f7",
+    glow: "rgba(168,85,247,0.35)",
+    file: "/certificates/ict-club.png",
+  },
 ];
 
 const placeholders = [
