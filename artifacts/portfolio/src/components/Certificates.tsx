@@ -14,6 +14,14 @@ type Certificate = {
 
 const certificates: Certificate[] = [
   {
+    title: "Programming Fundamentals",
+    issuer: "Udacity (Part of Accenture)",
+    year: "February 21, 2026",
+    color: "#818cf8",
+    glow: "rgba(129,140,248,0.35)",
+    file: "/certificates/programming.png",
+  },
+  {
     title: "Global Chapters – Ethiopia – AI Fundamentals",
     issuer: "Udacity (Part of Accenture)",
     year: "March 3, 2026",
