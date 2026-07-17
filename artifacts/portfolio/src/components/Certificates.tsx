@@ -30,9 +30,9 @@ const certificates: Certificate[] = [
     file: "/certificates/programming.png",
   },
   {
-    title: "Android Developer Fundamentals",
-    issuer: "Certificate of Completion",
-    year: "2024",
+    title: "Global Chapters – Ethiopia – Android Fundamentals",
+    issuer: "Udacity (Part of Accenture)",
+    year: "April 5, 2026",
     color: "#6ead3a",
     glow: "rgba(110,173,58,0.35)",
     file: "/certificates/android.png",
