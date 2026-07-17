@@ -38,6 +38,14 @@ const certificates: Certificate[] = [
     file: "/certificates/ai-fundamentals.png",
   },
   {
+    title: "Data Science Fundamentals",
+    issuer: "Udacity (Part of Accenture)",
+    year: "March 18, 2026",
+    color: "#38bdf8",
+    glow: "rgba(56,189,248,0.35)",
+    file: "/certificates/data-science.png",
+  },
+  {
     title: "Global Chapters – Ethiopia – Data Fundamentals",
     issuer: "Udacity (Part of Accenture)",
     year: "March 18, 2026",
