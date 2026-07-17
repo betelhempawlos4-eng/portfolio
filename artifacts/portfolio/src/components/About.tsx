@@ -55,10 +55,10 @@ export function About() {
             className="md:col-span-2 space-y-4"
           >
             <p className="text-muted-foreground leading-relaxed">
-              Hey! I'm Alex, and I've been turning ideas into fast, accessible web experiences since 2018. What started as hacking together CSS on Tumblr turned into a full-blown obsession with how software feels — not just how it works.
+              Hey! I'm Betelhem, a passionate developer and researcher who loves turning ideas into real, meaningful digital products. What started as curiosity about how technology works grew into a deep commitment to building software that makes a difference in people's lives.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              I've shipped products at agencies, startups, and enterprise companies alike. I care deeply about the details — from API design to pixel-perfect UI — and I believe the best code is code that makes users forget they're using software.
+              I care deeply about every detail — from clean backend logic to intuitive, beautiful interfaces. I believe great software should feel effortless to use, and I pour that belief into every project I build.
             </p>
             <div className="mt-6 space-y-3">
               {highlights.map((h) => (
