@@ -5,10 +5,10 @@ import { GraduationCap } from "lucide-react";
 const education = [
   {
     degree: "Secondary School Education",
-    institution: "Naticity Girls' Catholic School",
+    institution: "Nativity Girls' Catholic School",
     period: "Current",
     gpa: "",
-    description: "Studying at Naticity Girls' Catholic School in Addis Ababa — an all-girls Catholic institution known for academic excellence and strong values. Active in multiple clubs and leadership roles throughout my time here.",
+    description: "Studying at Nativity Girls' Catholic School in Addis Ababa — an all-girls Catholic institution known for academic excellence and strong values. Active in multiple clubs and leadership roles throughout my time here.",
     highlights: [
       "Head / Merd of Interact Club",
       "Chair & President of Agriculture Club",
