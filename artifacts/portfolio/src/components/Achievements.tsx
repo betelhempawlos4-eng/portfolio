@@ -1,86 +1,59 @@
 import { motion } from "framer-motion";
 import { Section } from "./Section";
-import { Trophy, Users, FileText, Star, Cpu, Smartphone, Code2, Plus } from "lucide-react";
+import { Trophy, Users, Star, Heart, Plus } from "lucide-react";
 
-const achievements = [
+const clubs = [
   {
     icon: Users,
-    title: "Head / Merd — Interact Club",
+    title: "MERD Officer",
+    org: "Interact Club",
     category: "Leadership",
-    year: "Current",
-    description: "Leading the Interact Club — organising community service events, coordinating members, and representing the club in school-wide activities and outreach programmes.",
+    description: "Responsible for Membership, Extension, Retention & Development — growing the club, keeping members active, expanding to other schools, and developing future leaders through workshops and trainings.",
     color: "#a855f7",
     glow: "rgba(168,85,247,0.3)",
   },
   {
     icon: Trophy,
-    title: "Chair / President — Agriculture Club",
+    title: "Chair & President",
+    org: "Agriculture Club",
     category: "Leadership",
-    year: "Current",
-    description: "Serving as Chair and President of the Agriculture Club — driving agricultural awareness projects and leading sustainable development discussions among students.",
+    description: "Leading the Agriculture Club — organising agricultural awareness projects, driving sustainable development discussions, and managing club activities and members.",
     color: "#34d399",
     glow: "rgba(52,211,153,0.3)",
   },
   {
     icon: Star,
-    title: "Secretary — STEM Club",
+    title: "Secretary",
+    org: "STEM Club",
     category: "Leadership",
-    year: "Current",
     description: "Managing records, communications, and coordination for the STEM Club — supporting events, meetings, and student engagement in science and technology.",
     color: "#38bdf8",
     glow: "rgba(56,189,248,0.3)",
   },
   {
     icon: Users,
-    title: "Member — ICT Club",
+    title: "Member",
+    org: "ICT Club",
     category: "Membership",
-    year: "Current",
     description: "Active member of the ICT Club — participating in technology workshops, collaborative coding projects, and skill-building sessions in programming and digital tools.",
     color: "#ec4899",
     glow: "rgba(236,72,153,0.3)",
   },
   {
-    icon: Cpu,
-    title: "Certificate — Artificial Intelligence",
-    category: "Certificate",
-    year: "2024",
-    description: "Completed a certified programme in Artificial Intelligence — covering AI fundamentals, machine learning concepts, and practical applications of AI in modern technology.",
+    icon: Heart,
+    title: "Member",
+    org: "Youth Aid Club",
+    category: "Membership",
+    description: "Contributing to the Youth Aid Club — supporting humanitarian initiatives, community outreach, and youth empowerment programmes that make a positive impact.",
     color: "#fbbf24",
     glow: "rgba(251,191,36,0.3)",
   },
   {
-    icon: Code2,
-    title: "Certificate — Fundamentals of Programming",
-    category: "Certificate",
-    year: "2024",
-    description: "Certified in the Fundamentals of Programming — demonstrating proficiency in core programming concepts, problem-solving, algorithms, and logic-building skills.",
-    color: "#f97316",
-    glow: "rgba(249,115,22,0.3)",
-  },
-  {
-    icon: Smartphone,
-    title: "Certificate — Android Developer Fundamentals",
-    category: "Certificate",
-    year: "2024",
-    description: "Completed Android Developer Fundamentals — gaining hands-on experience with Android Studio, app architecture, UI design for mobile, and the Android development lifecycle.",
-    color: "#6ead3a",
-    glow: "rgba(110,173,58,0.3)",
-  },
-  {
-    icon: FileText,
-    title: "Certificate — Graphic Design",
-    category: "Certificate",
-    year: "2023",
-    description: "Certified in graphic design principles — covering typography, colour theory, layout design, and practical skills in design tools for digital and print media.",
-    color: "#818cf8",
-    glow: "rgba(129,140,248,0.3)",
-  },
-  {
     icon: Plus,
-    title: "More Coming Soon…",
+    title: "More Coming Soon",
+    org: "—",
     category: "Achievement",
-    year: "—",
-    description: "Additional achievements, awards, and certificates will be added here. Watch this space for more milestones and accomplishments.",
+    description: "Additional club memberships and leadership roles will be added here.",
     color: "#64748b",
     glow: "rgba(100,116,139,0.2)",
   },
@@ -90,7 +63,7 @@ export function Achievements() {
   return (
     <Section id="achievements" className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute top-0 right-0 w-[500px] h-[400px] rounded-full blur-[150px] opacity-15" style={{ background: "radial-gradient(circle, #fbbf24, #f97316)" }} />
+        <div className="absolute top-0 right-0 w-[500px] h-[400px] rounded-full blur-[150px] opacity-15" style={{ background: "radial-gradient(circle, #a855f7, #ec4899)" }} />
       </div>
 
       <div className="relative z-10">
@@ -100,19 +73,19 @@ export function Achievements() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#fbbf24" }}>05. clubs, certs &amp; achievements</p>
+          <p className="text-sm font-mono font-semibold mb-2" style={{ color: "#a855f7" }}>05. clubs & leadership</p>
           <h2 className="text-4xl md:text-5xl font-extrabold">
-            Awards &amp;
-            <span className="text-transparent bg-clip-text ml-3" style={{ backgroundImage: "linear-gradient(135deg, #fbbf24, #f97316, #ec4899)" }}>
-              milestones
+            Clubs &amp;
+            <span className="text-transparent bg-clip-text ml-3" style={{ backgroundImage: "linear-gradient(135deg, #a855f7, #ec4899, #fbbf24)" }}>
+              leadership
             </span>
           </h2>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {achievements.map((item, index) => (
+          {clubs.map((item, index) => (
             <motion.div
-              key={item.title}
+              key={item.title + item.org}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -133,15 +106,13 @@ export function Achievements() {
                 <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: `${item.color}20` }}>
                   <item.icon size={22} style={{ color: item.color }} />
                 </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="text-xs px-2.5 py-0.5 rounded-full font-bold" style={{ background: `${item.color}20`, color: item.color }}>
-                    {item.category}
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">{item.year}</span>
-                </div>
+                <span className="text-xs px-2.5 py-0.5 rounded-full font-bold self-start" style={{ background: `${item.color}20`, color: item.color }}>
+                  {item.category}
+                </span>
               </div>
               <div>
-                <h3 className="text-base font-extrabold mb-2 leading-snug">{item.title}</h3>
+                <h3 className="text-base font-extrabold leading-snug">{item.title}</h3>
+                <p className="text-sm font-semibold mb-2" style={{ color: item.color }}>{item.org}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
               </div>
             </motion.div>
