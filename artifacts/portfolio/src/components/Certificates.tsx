@@ -22,12 +22,12 @@ const certificates: Certificate[] = [
     file: "/certificates/ai.png",
   },
   {
-    title: "Fundamentals of Programming",
-    issuer: "Certificate of Completion",
-    year: "2024",
+    title: "Global Chapters – Ethiopia – Data Fundamentals",
+    issuer: "Udacity (Part of Accenture)",
+    year: "March 18, 2026",
     color: "#f97316",
     glow: "rgba(249,115,22,0.35)",
-    file: "/certificates/programming.png",
+    file: "/certificates/data-fundamentals.png",
   },
   {
     title: "Global Chapters – Ethiopia – Android Fundamentals",
