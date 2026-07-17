@@ -117,7 +117,7 @@ export function Experience() {
           <div className="space-y-8">
             {experiences.map((exp, index) => (
               <motion.div
-                key={exp.company}
+                key={exp.role + exp.company}
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
