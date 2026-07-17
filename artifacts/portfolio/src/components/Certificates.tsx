@@ -61,6 +61,14 @@ const certificates: Certificate[] = [
     glow: "rgba(236,72,153,0.35)",
     file: "/certificates/campus-ambassador.png",
   },
+  {
+    title: "Youth Aid Club",
+    issuer: "Certificate of Appreciation",
+    year: "Academic Year",
+    color: "#34d399",
+    glow: "rgba(52,211,153,0.35)",
+    file: "/certificates/youth-aid-club.png",
+  },
 ];
 
 const placeholders = [
