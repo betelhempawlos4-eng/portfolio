@@ -32,7 +32,7 @@ const projects: Project[] = [
     gradient: "linear-gradient(135deg, #38bdf8 0%, #818cf8 100%)",
     accent: "#38bdf8",
     glow: "rgba(56,189,248,0.4)",
-    links: { github: "#", live: "#" },
+    links: { github: "#", live: "https://sign-language-translator-vq00.onrender.com/" },
   },
   {
     title: "CropDR",
