@@ -38,6 +38,33 @@ const experiences = [
     color: "#ec4899",
     glow: "rgba(236,72,153,0.25)",
   },
+  {
+    role: "Member",
+    company: "Youth Aid Club",
+    period: "Current",
+    description: "Contributing to the Youth Aid Club — supporting humanitarian initiatives, community outreach, and youth empowerment programmes that make a positive impact in the local community.",
+    tech: ["Community Service", "Youth Empowerment", "Outreach", "Teamwork"],
+    color: "#fbbf24",
+    glow: "rgba(251,191,36,0.25)",
+  },
+  {
+    role: "Campus Ambassador",
+    company: "Campus Representative",
+    period: "Current",
+    description: "Serving as a Campus Ambassador — representing the institution, promoting opportunities and programmes to fellow students, and acting as a bridge between students and external organisations.",
+    tech: ["Representation", "Public Speaking", "Networking", "Leadership"],
+    color: "#f97316",
+    glow: "rgba(249,115,22,0.25)",
+  },
+  {
+    role: "Intern & IOY Ambassador",
+    company: "International United Nations",
+    period: "2026 — 2027",
+    description: "Selected as an International Organization for Youth (IOY) Ambassador 2026–2027 under the United Nations — representing youth voices, promoting global development goals, and participating in international programmes.",
+    tech: ["Diplomacy", "Youth Leadership", "Global Development", "UN SDGs"],
+    color: "#38bdf8",
+    glow: "rgba(56,189,248,0.25)",
+  },
 ];
 
 export function Experience() {
