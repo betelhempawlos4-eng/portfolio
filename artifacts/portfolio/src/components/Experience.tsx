@@ -3,11 +3,11 @@ import { Section } from "./Section";
 
 const experiences = [
   {
-    role: "Head / Merd",
+    role: "MERD Officer",
     company: "Interact Club",
     period: "Current",
-    description: "Leading the Interact Club — organising community service activities, coordinating members, and representing the club in school events. Responsible for planning meetings, initiatives, and outreach programmes.",
-    tech: ["Leadership", "Community Service", "Event Planning", "Communication"],
+    description: "Serving as the MERD (Membership, Extension, Retention & Development) Officer — recruiting new members and promoting the club across school, supporting the creation of new Interact clubs in other communities, keeping current members active and engaged, and organising workshops and trainings to develop members into future leaders.",
+    tech: ["Membership Growth", "Leadership Development", "Community Outreach", "Retention"],
     color: "#a855f7",
     glow: "rgba(168,85,247,0.25)",
   },
