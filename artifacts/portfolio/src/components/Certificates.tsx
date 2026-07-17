@@ -14,9 +14,9 @@ type Certificate = {
 
 const certificates: Certificate[] = [
   {
-    title: "Artificial Intelligence",
-    issuer: "Certificate of Completion",
-    year: "2024",
+    title: "Global Chapters – Ethiopia – AI Fundamentals",
+    issuer: "Udacity (Part of Accenture)",
+    year: "March 3, 2026",
     color: "#fbbf24",
     glow: "rgba(251,191,36,0.35)",
     file: "/certificates/ai.png",
