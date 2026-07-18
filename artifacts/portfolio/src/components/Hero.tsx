@@ -8,7 +8,7 @@ function SidePhoto({ src }: { src: string }) {
   return failed ? (
     <div className="w-full h-full" style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2))" }} />
   ) : (
-    <img src={src} alt="" onError={() => setFailed(true)} className="w-full h-full object-cover" />
+    <img src={src} alt="" onError={() => setFailed(true)} className="w-full h-full object-cover object-top" />
   );
 }
 
@@ -23,7 +23,7 @@ function HeroPhoto() {
           alt="Betelhem Pawlos Kefyalew"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-top"
           style={{ display: loaded ? "block" : "none" }}
         />
       )}
