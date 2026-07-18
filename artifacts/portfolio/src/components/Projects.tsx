@@ -41,7 +41,7 @@ const projects: Project[] = [
     gradient: "linear-gradient(135deg, #34d399 0%, #6ead3a 100%)",
     accent: "#34d399",
     glow: "rgba(52,211,153,0.4)",
-    links: { github: "#", live: "#" },
+    links: { github: "#", live: "https://cropdr-dqqq.onrender.com" },
   },
   {
     title: "Hospital Management System",
