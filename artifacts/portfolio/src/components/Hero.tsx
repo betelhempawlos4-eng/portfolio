@@ -59,7 +59,7 @@ export function Hero() {
             style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(56,189,248,0.15))", borderColor: "rgba(168,85,247,0.4)", color: "#c084fc" }}
           >
             <BookOpen size={14} />
-            <span>Developer · Researcher · Creator</span>
+            <span>Developer · Researcher · Passionate</span>
           </motion.div>
 
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
@@ -69,7 +69,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="text-2xl md:text-3xl font-bold mb-6 text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, #38bdf8, #818cf8)" }}>
-            Developer · Researcher · Creator
+            Developer · Researcher · Passionate
           </p>
           <p className="text-lg text-muted-foreground mb-10 max-w-lg leading-relaxed">
             I build thoughtful digital products, explore the intersection of software and human experience, and bring ideas to life through clean, purposeful code.
